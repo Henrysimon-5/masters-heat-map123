@@ -1,0 +1,366 @@
+/* ============================================================
+   Augusta National Heatmap – Styles
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-deep:   #0d2e0a;
+  --green-dark:   #1a4d12;
+  --green-mid:    #2d6e1c;
+  --gold:         #c9a84c;
+  --gold-light:   #f5d061;
+  --white:        #f5f3ee;
+  --grey-light:   #d8d0bc;
+  --text-dark:    #1a1a0f;
+  --radius:       10px;
+
+  --c-birdie: rgba(34, 197, 94, 0.55);
+  --c-par:    rgba(234, 179, 8, 0.55);
+  --c-bogey:  rgba(220, 38, 38, 0.55);
+
+  --c-birdie-solid: #16a34a;
+  --c-par-solid:    #ca8a04;
+  --c-bogey-solid:  #dc2626;
+}
+
+html { font-size: 15px; }
+body {
+  background: var(--green-deep);
+  color: var(--white);
+  font-family: 'Georgia', serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #0a1f07 0%, #1e4d15 60%, #0a1f07 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 18px 24px;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header-badge {
+  font-size: 2.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+header h1 {
+  font-size: 1.75rem;
+  letter-spacing: .12em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+.subtitle {
+  font-size: .78rem;
+  letter-spacing: .1em;
+  color: var(--grey-light);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ── Hole tabs ── */
+.hole-tabs-bar {
+  background: #112a0c;
+  border-bottom: 1px solid #2a5a18;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+}
+.hole-tab {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--green-mid);
+  color: var(--white);
+  font-size: .8rem;
+  font-family: 'Georgia', serif;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, transform .1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hole-tab:hover { background: #3d8a24; transform: scale(1.1); }
+.hole-tab.active {
+  background: var(--gold);
+  color: var(--green-deep);
+  border-color: var(--gold-light);
+  font-weight: bold;
+}
+
+/* ── Main wrapper ── */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 20px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Diagram panel ── */
+.diagram-panel {
+  flex: 0 0 auto;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.diagram-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.diagram-title {
+  font-size: 1rem;
+  color: var(--gold-light);
+  letter-spacing: .05em;
+  text-align: center;
+  flex: 1;
+}
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .18s;
+}
+.nav-btn:hover { background: var(--gold); color: var(--green-deep); }
+
+/* ── Toggle row ── */
+.toggle-row {
+  display: flex;
+  gap: 8px;
+}
+.toggle-btn {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: var(--radius);
+  border: 2px solid var(--green-mid);
+  background: var(--green-dark);
+  color: var(--grey-light);
+  font-family: 'Georgia', serif;
+  font-size: .8rem;
+  cursor: pointer;
+  letter-spacing: .04em;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.toggle-btn.active {
+  background: var(--gold);
+  border-color: var(--gold-light);
+  color: var(--green-deep);
+  font-weight: bold;
+}
+
+/* ── Canvas wrap ── */
+.canvas-wrap {
+  position: relative;
+  background: #112a0c;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+#holeSvg {
+  width: 280px;
+  height: 560px;
+  display: block;
+}
+.compass {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  opacity: .85;
+}
+
+/* ── Info panel ── */
+.info-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Common card style */
+.hole-card,
+.strategy-card,
+.legend-card,
+.zone-list-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(201,168,76,.35);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+
+/* Hole card */
+.hole-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.hole-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--green-deep);
+  font-size: 1.4rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.hole-name {
+  font-size: 1.25rem;
+  color: var(--gold-light);
+  letter-spacing: .06em;
+}
+.hole-stats { display: flex; gap: 8px; margin-top: 4px; }
+.stat-pill {
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  font-family: 'Georgia', serif;
+}
+.par-pill { background: var(--green-mid); color: var(--white); }
+.yds-pill { background: rgba(201,168,76,.25); color: var(--gold-light); border: 1px solid var(--gold); }
+.hole-desc {
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--grey-light);
+}
+
+/* Strategy card */
+.strategy-card h3 {
+  font-size: .9rem;
+  color: var(--gold-light);
+  letter-spacing: .06em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.strategy-card p {
+  font-size: .84rem;
+  line-height: 1.55;
+  color: var(--grey-light);
+}
+
+/* Legend */
+.legend-card h3,
+.zone-list-card h3 {
+  font-size: .9rem;
+  color: var(--gold-light);
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.legend-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.legend-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 2px solid rgba(255,255,255,.3);
+}
+.swatch-birdie { background: var(--c-birdie-solid); }
+.swatch-par    { background: var(--c-par-solid); }
+.swatch-bogey  { background: var(--c-bogey-solid); }
+.legend-text {
+  font-size: .8rem;
+  color: var(--grey-light);
+  line-height: 1.45;
+}
+
+/* Zone list */
+.zone-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.zone-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  color: var(--grey-light);
+}
+.zone-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.zone-dot.birdie { background: var(--c-birdie-solid); }
+.zone-dot.par    { background: var(--c-par-solid); }
+.zone-dot.bogey  { background: var(--c-bogey-solid); }
+
+/* ── Footer ── */
+footer {
+  background: #091c07;
+  border-top: 1px solid #2a5a18;
+  padding: 12px 24px;
+  text-align: center;
+  font-size: .72rem;
+  color: #7aab62;
+  letter-spacing: .04em;
+}
+.footer-note { color: #558847; }
+
+/* ── Responsive ── */
+@media (max-width: 780px) {
+  .main-wrapper {
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 12px;
+  }
+  .diagram-panel { width: 100%; max-width: 340px; }
+  .info-panel { width: 100%; max-width: 340px; }
+}
+
+/* ── SVG elements ── */
+.hole-rough    { fill: #1b4a0e; }
+.hole-fairway  { fill: #3d7c20; }
+.hole-fairway2 { fill: #457d24; }
+.hole-green    { fill: #58c435; }
+.hole-tee      { fill: #7acf4e; }
+.hole-bunker   { fill: #c9a95a; }
+.hole-water    { fill: #1e6fa8; stroke: #2a8fd4; stroke-width: .8; }
+.hole-fringe   { fill: #4a9830; }
+.zone-label    { font-size: 7px; fill: rgba(255,255,255,.8); font-family: Georgia, serif; pointer-events: none; }
+
+.heatzone {
+  stroke: none;
+  transition: opacity .2s;
+}
+.heatzone.birdie { fill: var(--c-birdie); }
+.heatzone.par    { fill: var(--c-par); }
+.heatzone.bogey  { fill: var(--c-bogey); }
