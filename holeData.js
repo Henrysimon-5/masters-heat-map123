@@ -62,7 +62,7 @@ const HOLE_DATA = [
     description:
       "A gentle S-shaped par 5 that invites aggression but punishes greed. " +
       "Cross-bunkers lurk at the driving zone, and the large bunker left of the green " +
-      "is one of the most strategic hazards on the back nine.",
+      "is one of the most strategic hazards on the course.",
     layout: {
       fairway: "125,575 178,575 182,392 194,260 194,52 148,52 138,256 120,392",
       greenCx: 170, greenCy: 66, greenRx: 26, greenRy: 18,

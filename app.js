@@ -197,7 +197,6 @@
     /* 12 ── Par-3 notice when drive tab selected on par 3 */
     if (mode === "drive" && hole.par3) {
       const notice = svgEl("g", {});
-      notice.appendChild(makeRect(50, 230, 200, 40, ""));
       const noticeRect = makeRect(50, 230, 200, 40, "");
       noticeRect.setAttribute("fill", "rgba(0,0,0,.5)");
       noticeRect.setAttribute("rx", "6");
